@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CEDS Quest — Education Data Standards Quiz</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- LOGIN -->
+  <section id="loginScreen" class="screen">
+    <div class="login-card">
+      <div class="logo">🎓</div>
+      <h1>CEDS Quest</h1>
+      <p class="muted">Level up your Common Education Data Standards knowledge.<br/>
+        Questions sourced live from the EDUcore knowledge graph (CEDS v14).</p>
+      <form id="loginForm">
+        <label class="field-label" for="nameInput">Pick a name</label>
+        <input id="nameInput" type="text" maxlength="20" placeholder="e.g. DataDiva" autocomplete="off" required />
+        <label class="field-label">Pick an avatar</label>
+        <div id="avatarGrid" class="avatar-grid"></div>
+        <button type="submit" class="btn primary big">Start playing →</button>
+      </form>
+      <div id="existingUsers" class="existing"></div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="dashboard" class="screen">
+    <header class="dash-header">
+      <div class="identity">
+        <span id="dashAvatar" class="big-avatar"></span>
+        <div>
+          <h2 id="dashName"></h2>
+          <p id="dashLevel" class="level-title"></p>
+        </div>
+      </div>
+      <button id="logoutBtn" class="btn ghost">Switch player</button>
+    </header>
+
+    <div class="xp-bar">
+      <div class="bar big"><div id="xpFill" class="bar-fill xp"></div></div>
+      <p id="xpLabel" class="muted small"></p>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-card"><span class="stat-value" id="statXp"></span><span class="stat-name">Total XP</span></div>
+      <div class="stat-card"><span class="stat-value" id="statStreak"></span><span class="stat-name">Day streak</span></div>
+      <div class="stat-card"><span class="stat-value" id="statCombo"></span><span class="stat-name">Best combo</span></div>
+      <div class="stat-card"><span class="stat-value" id="statAccuracy"></span><span class="stat-name">Accuracy</span></div>
+    </div>
+
+    <h3 class="section-title">⚔️ Choose your challenge</h3>
+    <div id="playCards" class="play-grid"></div>
+
+    <div class="dash-cols">
+      <div class="panel">
+        <h3 class="section-title">📊 Category mastery</h3>
+        <div id="mastery"></div>
+        <h3 class="section-title">🕘 Recent rounds</h3>
+        <ul id="recent" class="recent"></ul>
+      </div>
+      <div class="panel">
+        <h3 class="section-title">🏅 Badges</h3>
+        <div id="badges" class="badge-grid"></div>
+        <h3 class="section-title">👑 Leaderboard</h3>
+        <ol id="leaderboard" class="leaderboard"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quizScreen" class="screen">
+    <header class="quiz-header">
+      <span id="quizCategory" class="pill"></span>
+      <span id="quizProgress" class="muted"></span>
+      <span id="quizCombo" class="combo"></span>
+      <button id="quitQuiz" class="btn ghost small-btn">✕ Quit</button>
+    </header>
+    <div class="bar slim"><div id="progressFill" class="bar-fill xp"></div></div>
+
+    <div class="timer-row">
+      <div class="bar slim timer"><div id="timerFill" class="bar-fill time"></div></div>
+      <span id="timerText" class="timer-text"></span>
+    </div>
+
+    <div class="question-card">
+      <p id="questionText" class="question"></p>
+      <div id="options" class="options"></div>
+      <div id="feedback" class="feedback hidden"></div>
+      <button id="nextBtn" class="btn primary hidden">Next →</button>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="resultsScreen" class="screen">
+    <div class="results-card">
+      <div id="resultEmoji" class="result-emoji"></div>
+      <h2 id="resultHeadline"></h2>
+      <p id="resultScore" class="result-score"></p>
+      <p id="resultXp" class="result-xp"></p>
+      <p id="resultLevel" class="level-title"></p>
+      <div id="resultBadges" class="result-badges"></div>
+      <div class="result-actions">
+        <button id="playAgain" class="btn primary">Play again 🔁</button>
+        <button id="backToDash" class="btn ghost">Dashboard</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
